@@ -1,0 +1,24 @@
+.breadcrumb {
+  padding-top: 32px;
+  font-size: 14px;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li + li::before {
+  content: '/';
+  margin-right: 8px;
+  color: var(--dark-color);
+}
+
+.breadcrumb li[aria-current='page'] {
+  color: var(--dark-color);
+  overflow-wrap: anywhere;
+}

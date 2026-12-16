@@ -5,33 +5,82 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: min(660px, 72svh);
+  padding: 56px 24px;
+  background: #202c24;
+  color: white;
+}
+
+.hero .hero-media,
+.hero .hero-media::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero .hero-media::after {
+  content: '';
+  z-index: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 75%), rgb(0 0 0 / 25%));
+}
+
+.hero .hero-media picture {
+  display: block;
+  height: 100%;
+}
+
+.hero .hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero .hero-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  margin: 16px 0;
+  max-width: 100%;
+  font-family: var(--body-font-family);
+  font-size: 40px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+.hero p {
+  max-width: 480px;
+  margin: 16px 0;
+  font-size: 20px;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+.hero .hero-content > p:first-child {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.hero a.button.primary {
+  background: white;
+  border-color: white;
+  color: #172e23;
+}
+
+.hero a.button.primary:hover {
+  background: #e5eee7;
 }
 
 @media (width >= 900px) {
   .hero {
-    padding: 40px 32px;
+    padding: 64px 32px;
+  }
+
+  .hero h1 {
+    font-size: 76px;
   }
 }

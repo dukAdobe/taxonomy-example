@@ -74,6 +74,20 @@ function buildWidgetAutoBlocks(main) {
 }
 
 /**
+ * Adds a path-based breadcrumb to the top of inner pages.
+ * @param {Element} main The container element
+ */
+function buildBreadcrumbAutoBlock(main) {
+  const segments = window.location.pathname.replace(/\.html$/, '').split('/').filter(Boolean);
+  if (segments.at(-1) === 'index') segments.pop();
+  const firstSection = main.querySelector(':scope > div');
+  // fragments (nav, footer) are decorated with the page path too, so only act on the live page
+  if (!main.isConnected || !segments.length || !firstSection) return;
+  if (main.querySelector('.breadcrumb, .hero')) return;
+  firstSection.prepend(buildBlock('breadcrumb', ''));
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
@@ -97,6 +111,7 @@ function buildAutoBlocks(main) {
       });
     }
     buildWidgetAutoBlocks(main);
+    buildBreadcrumbAutoBlock(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -148,6 +163,16 @@ function decorateButtons(main) {
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  main.querySelectorAll(':scope > div > .section-metadata').forEach((metadata) => {
+    [...metadata.children].forEach((row) => {
+      const [key, value] = row.children;
+      if (key?.textContent.trim().toLowerCase() !== 'style') return;
+      const styles = value?.textContent.toLowerCase().split(/[\s,]+/)
+        .filter((style) => /^[a-z][a-z0-9-]*$/.test(style)) || [];
+      metadata.parentElement.classList.add(...styles);
+    });
+    metadata.remove();
+  });
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
@@ -164,6 +189,21 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
+    const isHome = ['/', '/index', '/index.html'].includes(window.location.pathname);
+    const starterTitle = main.querySelector('h1')?.textContent.trim();
+    if (isHome && starterTitle === 'Congrats, you are ready to go!') {
+      const { createDemoContent, demoMetadata } = await import('./storefront-demo.js');
+      main.replaceChildren(...createDemoContent().children);
+      const [title, summary] = demoMetadata.home;
+      doc.title = title;
+      let description = doc.querySelector('meta[name="description"]');
+      if (!description) {
+        description = doc.createElement('meta');
+        description.name = 'description';
+        doc.head.append(description);
+      }
+      description.content = summary;
+    }
     decorateMain(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);

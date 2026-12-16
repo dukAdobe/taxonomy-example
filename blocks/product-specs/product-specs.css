@@ -1,0 +1,37 @@
+.product-specs dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 24px 0;
+}
+
+.product-specs dt,
+.product-specs dd {
+  margin: 0;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--border-color);
+  overflow-wrap: anywhere;
+}
+
+.product-specs dt {
+  font-weight: 700;
+  padding-bottom: 4px;
+  border-bottom: 0;
+}
+
+.product-specs dd {
+  color: var(--dark-color);
+  padding-top: 4px;
+}
+
+@media (width >= 600px) {
+  .product-specs dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .product-specs dt,
+  .product-specs dd {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+

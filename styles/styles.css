@@ -13,31 +13,41 @@
 :root {
   /* colors */
   --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --light-color: #f0f3f0;
+  --dark-color: #555d57;
+  --text-color: #19241d;
+  --link-color: #285c40;
+  --link-hover-color: #163e29;
+  --border-color: #dce2dd;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: 'Trebuchet MS', sans-serif;
+  --heading-font-family: georgia, serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 16px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 14px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
+  --heading-font-size-xxl: 38px;
+  --heading-font-size-xl: 30px;
+  --heading-font-size-l: 26px;
   --heading-font-size-m: 27px;
   --heading-font-size-s: 24px;
   --heading-font-size-xs: 22px;
 
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 4px;
 }
 
 /* fallback fonts */
@@ -85,7 +95,7 @@ body.appear {
 }
 
 header {
-  height: var(--nav-height);
+  height: calc(var(--nav-height) + 28px);
 }
 
 header .header,
@@ -110,6 +120,7 @@ h6 {
   font-weight: 600;
   line-height: 1.25;
   scroll-margin: 40px;
+  overflow-wrap: anywhere;
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -179,8 +190,8 @@ button.button {
   max-width: 100%;
   margin: 0;
   border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border-radius: 4px;
+  padding: 0.8em 1.4em;
   font: inherit;
   font-weight: 500;
   line-height: 1.25;
@@ -188,7 +199,7 @@ button.button {
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 a.button[aria-disabled="true"],
@@ -297,7 +308,7 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 72px 0;
 }
 
 main > .section > div {
@@ -308,6 +319,20 @@ main > .section > div {
 
 main > .section:first-of-type {
   margin-top: 0;
+}
+
+body > .preview-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
+}
+
+main > .section:first-of-type:not(:has(.breadcrumb)):has(> .default-content-wrapper > h1) {
+  padding-top: 40px;
 }
 
 @media (width >= 900px) {

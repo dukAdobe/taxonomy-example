@@ -1,5 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import { createFragment, navigation } from '../../scripts/storefront.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -73,6 +74,7 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   else nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
   toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
   button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+  button.setAttribute('aria-expanded', String(!expanded));
 
   // enable menu collapse on escape keypress
   if (!expanded || isDesktop.matches) {
@@ -94,12 +96,16 @@ export default async function decorate(block) {
   // load nav as fragment
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
+  let fragment = await loadFragment(navPath).catch(() => null);
+  if (!fragment || (navPath === '/nav' && fragment.querySelector('a')?.textContent.trim() === 'Boilerplate')) {
+    fragment = createFragment(navigation);
+  }
 
   // decorate nav DOM
   block.textContent = '';
   const nav = document.createElement('nav');
   nav.id = 'nav';
+  nav.setAttribute('aria-label', 'Main navigation');
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
   const classes = ['brand', 'sections', 'tools'];
@@ -109,10 +115,11 @@ export default async function decorate(block) {
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand?.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+    const container = brandLink.closest('.button-container, .button-wrapper');
+    if (container) container.className = '';
   }
 
   const navSections = nav.querySelector('.nav-sections');
@@ -155,6 +162,12 @@ export default async function decorate(block) {
 
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
-  navWrapper.append(nav);
+  const announcement = document.createElement('div');
+  announcement.className = 'nav-announcement';
+  announcement.textContent = 'Considered essentials. Everyday purpose.';
+  nav.querySelectorAll('a').forEach((link) => {
+    if (new URL(link.href).pathname === window.location.pathname) link.setAttribute('aria-current', 'page');
+  });
+  navWrapper.append(announcement, nav);
   block.append(navWrapper);
 }
